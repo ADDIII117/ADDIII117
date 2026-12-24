@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aditya Singh - Digital Design and VLSI enthusiast from Lucknow, India." />
+  <title>Aditya Singh | Digital Design & VLSI</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: rgba(18, 27, 48, 0.82);
+      --line: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #a6b1c5;
+      --cyan: #67e8f9;
+      --violet: #a78bfa;
+      --green: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(103, 232, 249, 0.12), transparent 28rem),
+        radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.14), transparent 30rem),
+        var(--bg);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 48px;
+      padding: 64px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px var(--green);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 20px;
+      font-size: clamp(3.25rem, 8vw, 6.5rem);
+      line-height: 0.94;
+      letter-spacing: -0.065em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.24rem);
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      text-decoration: none;
+      font-weight: 750;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button.primary {
+      border-color: rgba(103, 232, 249, 0.5);
+      background: linear-gradient(135deg, rgba(103, 232, 249, 0.16), rgba(167, 139, 250, 0.16));
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      border-color: rgba(103, 232, 249, 0.55);
+    }
+
+    .profile-card {
+      position: relative;
+      width: min(300px, 100%);
+      justify-self: end;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+    }
+
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      inset: 20% -15% -15% 30%;
+      z-index: -1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(103, 232, 249, 0.2), rgba(167, 139, 250, 0.2));
+      filter: blur(30px);
+    }
+
+    .profile-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+
+    .profile-card div {
+      padding: 16px 4px 4px;
+    }
+
+    .profile-card strong { display: block; }
+
+    .profile-card span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    section { padding: 48px 0 72px; }
+
+    .section-title {
+      margin: 0 0 24px;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.04em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(103, 232, 249, 0.38);
+    }
+
+    .tag {
+      align-self: flex-start;
+      padding: 6px 9px;
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 999px;
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 22px 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .profile-card { justify-self: start; }
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(3.1rem, 16vw, 5.2rem); }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="./">ADDIII117<span>.</span></a>
+      <a class="nav-link" href="https://github.com/ADDIII117" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+
+    <main>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Digital design engineer</div>
+          <h1>Aditya<br /><span class="gradient-text">Singh</span></h1>
+          <p class="intro">
+            Building digital systems and sharpening my VLSI and Verilog skills through practical implementations, circuit simulations, and consistent daily projects.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/ADDIII117?tab=repositories" target="_blank" rel="noreferrer">Explore projects</a>
+            <a class="button" href="https://github.com/ADDIII117" target="_blank" rel="noreferrer">GitHub profile</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Profile summary">
+          <img src="https://github.com/ADDIII117.png" alt="Aditya Singh" />
+          <div>
+            <strong>Aditya Singh</strong>
+            <span>Lucknow, India</span>
+          </div>
+        </aside>
+      </div>
+
+      <section aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">Featured projects</h2>
+        <div class="grid">
+          <a class="card" href="https://github.com/ADDIII117/VERILOG_DAILY_CODE" target="_blank" rel="noreferrer">
+            <span class="tag">Verilog</span>
+            <div>
+              <h3>Verilog Daily Code</h3>
+              <p>Combinational and sequential circuit practice with testbenches and industry-oriented workflows.</p>
+            </div>
+          </a>
+
+          <a class="card" href="https://github.com/ADDIII117/ALU_4bit" target="_blank" rel="noreferrer">
+            <span class="tag">Digital Design</span>
+            <div>
+              <h3>4-Bit ALU</h3>
+              <p>A Verilog implementation of a 4-bit arithmetic logic unit.</p>
+            </div>
+          </a>
+
+          <a class="card" href="https://github.com/ADDIII117/3X8-Decoder-GPDK180" target="_blank" rel="noreferrer">
+            <span class="tag">VLSI</span>
+            <div>
+              <h3>3×8 Decoder · GPDK180</h3>
+              <p>A decoder design project built around the GPDK180 process environment.</p>
+            </div>
+          </a>
+
+          <a class="card" href="https://github.com/ADDIII117/3x8-Decoder-Cadence-Virtuoso-" target="_blank" rel="noreferrer">
+            <span class="tag">Cadence</span>
+            <div>
+              <h3>Cadence Virtuoso Decoder</h3>
+              <p>Decoder and logic-gate implementation using Cadence Virtuoso workflows.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Aditya Singh</span>
+      <span>Lucknow, India · Verilog · VLSI · Digital Design</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
